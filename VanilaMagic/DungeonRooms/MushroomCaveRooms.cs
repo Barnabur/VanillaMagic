@@ -171,7 +171,7 @@ namespace VanilaMagic.DungeonRooms
                 // Uwaga: m_theme to flagi - część pokoi jest współdzielona z jaskinią Hildir (Cave|CaveHildir)
                 foreach (var r in DungeonDB.instance.m_rooms.Where(r => (r.m_theme & Room.Theme.Cave) != 0))
                 {
-                    Jotunn.Logger.LogDebug($"Cave room: {r.m_prefab.Name} (theme: {r.m_theme})");
+                    Jotunn.Logger.LogDebug($"Cave room: {r.m_prefab.name} (theme: {r.m_theme})");
                 }
 
                 EnsureInZNetScene(mushroomPrefab);
@@ -212,8 +212,8 @@ namespace VanilaMagic.DungeonRooms
             {
                 if ((roomData.m_theme & Room.Theme.Cave) != 0
                     && roomData.m_enabled
-                    && RoomMushroomSpots.ContainsKey(roomData.m_prefab.Name)
-                    && DungeonManager.Instance.GetRoom(roomData.m_prefab.Name + "_mushroom") != null)
+                    && RoomMushroomSpots.ContainsKey(roomData.m_prefab.name)
+                    && DungeonManager.Instance.GetRoom(roomData.m_prefab.name + "_mushroom") != null)
                 {
                     roomData.m_enabled = false;
                     disabled++;
@@ -229,7 +229,7 @@ namespace VanilaMagic.DungeonRooms
         private static void AddMushroomVariant(string roomName, MushroomSpot[] spots, GameObject mushroomPrefab)
         {
             var vanillaData = DungeonDB.instance.m_rooms.FirstOrDefault(r =>
-                (r.m_theme & Room.Theme.Cave) != 0 && r.m_prefab.Name == roomName);
+                (r.m_theme & Room.Theme.Cave) != 0 && r.m_prefab.name == roomName);
             if (vanillaData == null)
             {
                 Jotunn.Logger.LogWarning($"Nie znaleziono pokoju {roomName} - pomijam");
